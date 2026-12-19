@@ -1,0 +1,146 @@
+@media (max-width: 1180px) {
+  .app-shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+  }
+
+  .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cockpit-rail,
+  .delivery-board {
+    grid-template-columns: 1fr;
+  }
+
+  .cockpit-findings,
+  .delivery-meta-grid,
+  .delivery-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .pipeline-steps li:nth-child(5)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+    height: auto;
+  }
+
+  .topbar,
+  .table-head,
+  .verdict,
+  .cockpit-head {
+    grid-template-columns: 1fr;
+  }
+
+  .cockpit-head {
+    display: grid;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .verdict-score {
+    min-height: 116px;
+  }
+
+  #reconcile .metric-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .main,
+  .side {
+    padding: 16px;
+  }
+
+  .brand {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-grid,
+  #reconcile .metric-grid,
+  .cockpit-findings,
+  .delivery-meta-grid,
+  .delivery-list {
+    grid-template-columns: 1fr;
+  }
+
+  .verdict,
+  .table-head,
+  .panel {
+    padding: 15px;
+  }
+
+  .topbar h2 {
+    font-size: 25px;
+  }
+
+  .table-scroll {
+    max-height: 68vh;
+  }
+
+  th,
+  td {
+    padding: 9px 10px;
+  }
+
+  .dropzone {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .dropzone-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dropzone-cta {
+    display: none;
+  }
+
+  .staged-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pipeline-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-steps li:nth-child(odd)::before {
+    display: none;
+  }
+
+  .pipeline-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

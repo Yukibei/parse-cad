@@ -1,0 +1,78 @@
+body:has(#cadViewer[open]) { overflow: hidden; }
+
+#cadViewer {
+  width: min(96vw, 1880px);
+  height: 93dvh;
+  max-height: 96dvh;
+  margin: auto;
+  padding: clamp(12px, 1.5vw, 24px);
+  border: 1px solid rgba(142, 230, 221, .35);
+  border-radius: var(--wb-r, 22px);
+  background: linear-gradient(140deg, #213436d9, #0b151aea);
+  backdrop-filter: blur(32px);
+  color: #f1fbfa;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+#cadViewer[open] { display: flex; flex-direction: column; gap: 12px; }
+#cadViewer::backdrop { background: #0106089c; }
+#cadTitle { font-size: 19px; white-space: nowrap; }
+.cad-row, #cadSearch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#cadSearch { flex: 1; min-width: min(100%, 264px); flex-wrap: nowrap; }
+#cadQuery { flex: 1; min-width: 0; }
+#cadSheet { width: min(48%, 480px); flex: 1; }
+#cadClose, .cad-tools { margin-left: auto; }
+#cadViewer :is(input, button, select) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #8ee6dd42;
+  background: #0b171cba;
+  padding: 0 11px;
+  min-height: 36px;
+  border-radius: 10px;
+}
+
+#cadViewer button, #cadSheet { cursor: pointer; }
+#cadViewer button:disabled { opacity: .5; cursor: default; }
+#cadViewer button:enabled:hover, #cadSearch button[type=submit] {
+  color: #062522;
+  background: var(--wb-teal, #35d6c4);
+}
+#cadViewer :focus-visible, .cad-link:focus-visible { outline: 2px solid #8ee6dd; }
+#cadScale, #cadCount { min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+#cadEvidence { padding: 8px 12px; background: #35d6c415; border-left: 3px solid #35d6c4; overflow-wrap: anywhere; }
+.cad-stage { position: relative; flex: 1; min-height: 170px; background: #091418; border-radius: 14px; overflow: hidden; }
+#cadCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#cadCanvas:active { cursor: grabbing; }
+#cadNotice:not(:empty) {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #223237f2;
+  color: #ffda9d;
+  pointer-events: none;
+}
+#cadViewer footer { justify-content: space-between; color: #bad1d1; font-size: 13px; }
+#cadDetail { color: #8ee6dd; overflow-wrap: anywhere; }
+.cad-link {
+  background: transparent;
+  border: 0;
+  padding: 3px 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  color: #84eddf;
+  white-space: nowrap;
+}
+.cad-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  #cadViewer[open] { gap: 8px; }
+  #cadViewer :is(input, button, select) { padding-inline: 7px; }
+  #cadSearch { flex-basis: 100%; }
+  #cadNotice:not(:empty) { width: 90%; }
+  #cadTitle { font-size: 15px; }
+}

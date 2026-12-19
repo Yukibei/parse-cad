@@ -1,0 +1,244 @@
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(120px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+#reconcile .metric-grid {
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+}
+
+.metric,
+.panel,
+.table-surface {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-soft);
+}
+
+.metric {
+  min-height: 98px;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), rgba(167, 91, 42, 0.55));
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 14px;
+  color: var(--ink);
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1;
+}
+
+.panel {
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.panel h3,
+.table-head h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--shadow-soft);
+}
+
+input[type="search"] {
+  width: min(380px, 100%);
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+}
+
+input[type="search"]::placeholder {
+  color: #7a858d;
+}
+
+input[type="search"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.table-surface {
+  overflow: hidden;
+}
+
+.data-table,
+.component-table,
+.table-scroll,
+.evidence-grid > * {
+  min-width: 0;
+}
+
+.table-scroll {
+  overflow: auto;
+  max-height: calc(100vh - 168px);
+}
+
+.compact .table-scroll {
+  max-height: 360px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 960px;
+}
+
+.compact table {
+  min-width: 680px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #f2f7f8;
+  color: #33404a;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 var(--line), 0 7px 14px rgba(5, 12, 18, 0.06);
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover {
+  background: #e3ecee;
+  color: var(--accent-strong);
+}
+
+th.sortable.sorted {
+  color: var(--accent-strong);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.sort-arrow {
+  display: inline-block;
+  min-width: 12px;
+  margin-left: 3px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--accent-strong);
+}
+
+td strong {
+  font-weight: 800;
+}
+
+tbody tr:nth-child(even) td {
+  background: rgba(247, 249, 250, 0.62);
+}
+
+tr:hover td {
+  background: #ecf7f5;
+}
+
+tr.issue-row td:first-child {
+  border-left: 3px solid var(--warn);
+}
+
+.style-img {
+  width: 160px;
+  height: 78px;
+  object-fit: contain;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+  cursor: zoom-in;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.style-img:hover {
+  transform: scale(1.06);
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.2);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #f7f9fa;
+  color: #384650;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tag.good {
+  border-color: rgba(22, 116, 71, 0.24);
+  background: rgba(22, 116, 71, 0.08);
+  color: var(--ok);
+}
+
+.tag.warn {
+  border-color: rgba(155, 100, 31, 0.26);
+  background: rgba(167, 91, 42, 0.08);
+  color: var(--warn);
+}
+
+.tag.bad {
+  border-color: rgba(180, 61, 53, 0.26);
+  background: rgba(180, 61, 53, 0.08);
+  color: var(--bad);
+}
+
+.empty {
+  padding: 28px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

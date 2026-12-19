@@ -1,0 +1,191 @@
+.verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 14px;
+  padding: 22px;
+  border: 1px solid #c8d5d8;
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.1), transparent 42%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbfb 100%);
+  box-shadow: var(--shadow);
+}
+
+.verdict h3 {
+  max-width: 820px;
+  font-size: clamp(24px, 3.3vw, 38px);
+  line-height: 1.14;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.verdict-score {
+  display: grid;
+  align-content: center;
+  min-height: 142px;
+  padding: 18px;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  border-radius: var(--radius);
+  background: #0f282c;
+  color: #d8f3ef;
+}
+
+.verdict-score span {
+  color: #9bcac4;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.verdict-score strong {
+  margin-top: 10px;
+  color: white;
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: clamp(40px, 5vw, 58px);
+  line-height: 0.95;
+}
+
+.audit-cockpit {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.08), transparent 36%),
+    linear-gradient(180deg, #ffffff, #f6faf9);
+  box-shadow: var(--shadow-soft);
+}
+
+.audit-cockpit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 118, 110, 0.07) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(15, 118, 110, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+.cockpit-head,
+.cockpit-rail,
+.cockpit-findings {
+  position: relative;
+  z-index: 1;
+}
+
+.cockpit-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.cockpit-head h3 {
+  margin: 0;
+  max-width: 720px;
+  color: var(--ink);
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.cockpit-head > strong {
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  color: var(--accent-strong);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1;
+}
+
+.cockpit-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cockpit-rail article {
+  min-height: 112px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.cockpit-rail span {
+  width: max-content;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent-strong);
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cockpit-rail strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.cockpit-rail em {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.cockpit-rail .acceptance-node {
+  border-color: rgba(167, 91, 42, 0.32);
+  background: rgba(167, 91, 42, 0.08);
+}
+
+.cockpit-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cockpit-findings > div {
+  min-height: 98px;
+  padding: 13px;
+  border: 1px solid rgba(15, 118, 110, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.cockpit-findings .signal {
+  border-color: rgba(167, 91, 42, 0.36);
+  background: linear-gradient(135deg, rgba(167, 91, 42, 0.12), rgba(255, 255, 255, 0.74));
+}
+
+.cockpit-findings span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cockpit-findings strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--ink);
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: 22px;
+  line-height: 1.05;
+}
+
+.cockpit-findings p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}

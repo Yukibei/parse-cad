@@ -1,0 +1,128 @@
+/* ============================================================
+   工作台动效 · 进场、切换、微交互
+   ============================================================ */
+
+/* ---------- Tab 视图切换：淡入上移 ---------- */
+
+body.show-workbench .view.active {
+  animation: view-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 卡片进场：错峰浮现 ---------- */
+
+body.show-workbench .view.active .metric,
+body.show-workbench .view.active > .panel,
+body.show-workbench .view.active .evidence-grid > .panel,
+body.show-workbench .view.active .diagnose-metrics > div {
+  animation: card-rise 460ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+body.show-workbench .view.active .metric:nth-child(1) { animation-delay: 40ms; }
+body.show-workbench .view.active .metric:nth-child(2) { animation-delay: 90ms; }
+body.show-workbench .view.active .metric:nth-child(3) { animation-delay: 140ms; }
+body.show-workbench .view.active .metric:nth-child(4) { animation-delay: 190ms; }
+body.show-workbench .view.active .metric:nth-child(5) { animation-delay: 240ms; }
+body.show-workbench .view.active .metric:nth-child(6) { animation-delay: 290ms; }
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 结论卡强调数字：数值脉冲光晕（结果刷新时） ---------- */
+
+body.show-workbench .verdict-score strong {
+  animation: score-glow 2.6s ease-in-out;
+}
+
+@keyframes score-glow {
+  0%   { text-shadow: 0 0 0 rgba(53, 214, 196, 0); }
+  30%  { text-shadow: 0 0 30px rgba(53, 214, 196, 0.6); }
+  100% { text-shadow: 0 0 26px rgba(53, 214, 196, 0.4); }
+}
+
+/* ---------- 顶栏强调线：呼吸流光 ---------- */
+
+body.show-workbench .topbar::before {
+  background: linear-gradient(180deg, var(--wb-teal), var(--wb-amber));
+  background-size: 100% 200%;
+  animation: rail-flow 5s ease-in-out infinite;
+}
+
+@keyframes rail-flow {
+  0%, 100% { background-position: 0% 0%; }
+  50%      { background-position: 0% 100%; }
+}
+
+/* ---------- 主按钮：悬浮上移 + 微光 ---------- */
+
+body.show-workbench .primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.4);
+}
+
+/* ---------- Tab 激活指示：底部滑入（依赖伪元素） ---------- */
+
+body.show-workbench .tab {
+  position: relative;
+}
+
+/* ---------- 历史任务项：悬浮轻抬强调 ---------- */
+
+.job-history-item {
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.job-history-item:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- 计数徽标：进场弹入 ---------- */
+
+body.show-workbench .count-pill {
+  animation: pill-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes pill-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- 表格行进场（首屏） ---------- */
+
+body.show-workbench .view.active tbody tr {
+  animation: row-in 300ms ease backwards;
+}
+
+body.show-workbench .view.active tbody tr:nth-child(1) { animation-delay: 30ms; }
+body.show-workbench .view.active tbody tr:nth-child(2) { animation-delay: 55ms; }
+body.show-workbench .view.active tbody tr:nth-child(3) { animation-delay: 80ms; }
+body.show-workbench .view.active tbody tr:nth-child(4) { animation-delay: 105ms; }
+body.show-workbench .view.active tbody tr:nth-child(5) { animation-delay: 130ms; }
+body.show-workbench .view.active tbody tr:nth-child(n+6) { animation-delay: 155ms; }
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 尊重减弱动效偏好 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body.show-workbench .view.active,
+  body.show-workbench .view.active .metric,
+  body.show-workbench .view.active > .panel,
+  body.show-workbench .view.active .evidence-grid > .panel,
+  body.show-workbench .view.active .diagnose-metrics > div,
+  body.show-workbench .verdict-score strong,
+  body.show-workbench .topbar::before,
+  body.show-workbench .count-pill,
+  body.show-workbench .view.active tbody tr {
+    animation: none !important;
+  }
+}

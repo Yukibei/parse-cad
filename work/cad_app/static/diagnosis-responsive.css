@@ -1,0 +1,38 @@
+@media (max-width: 1180px) {
+  .diagnose-grid,
+  .diagnose-command,
+  .diagnose-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnose-hero {
+    display: grid;
+  }
+}
+
+@media (max-width: 720px) {
+  .diagnose-metrics,
+  .pin-compare,
+  .diagnose-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-compare i {
+    width: 1px;
+    height: 22px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #8ee6dd, #d98e57);
+  }
+
+  .diagnose-flow i {
+    display: none;
+  }
+
+  .diagnose-report-head {
+    display: grid;
+  }
+
+  .diagnose-report-head > div:last-child {
+    text-align: left;
+  }
+}

@@ -1,0 +1,34 @@
+<dialog id="cadViewer" aria-labelledby="cadTitle">
+  <header class="cad-row">
+    <strong id="cadTitle">CAD 看图</strong>
+    <select id="cadSheet" aria-label="切换图纸"></select>
+    <button id="cadClose" type="button" aria-label="关闭看图">关闭 ×</button>
+  </header>
+  <div id="cadEvidence" hidden></div>
+  <div class="cad-row">
+    <form id="cadSearch" role="search">
+      <input id="cadQuery" type="text" aria-label="查找图纸文字" placeholder="跨图查找线号、器件或文字" autocomplete="off" />
+      <button type="submit">查找</button>
+    </form>
+    <div class="cad-row">
+      <button id="cadPrev" type="button" aria-label="上一处">↑</button>
+      <span id="cadCount" aria-live="polite"></span>
+      <button id="cadNext" type="button" aria-label="下一处">↓</button>
+    </div>
+    <div class="cad-row cad-tools">
+      <button id="cadMinus" type="button" aria-label="缩小">−</button>
+      <span id="cadScale">—</span>
+      <button id="cadPlus" type="button" aria-label="放大">＋</button>
+      <button id="cadFit" type="button">全图</button>
+    </div>
+  </div>
+  <div class="cad-stage">
+    <canvas id="cadCanvas" aria-label="图纸二维预览，可拖动、滚轮缩放或双击查看全图"></canvas>
+    <span id="cadNotice" role="status"></span>
+  </div>
+  <footer class="cad-row">
+    <span id="cadDetail"></span>
+    <span>文字命中仅供定位，接线关系请结合原图核实</span>
+    <span>DXF 二维预览 · 滚轮缩放 / 拖动平移 / 双击全图</span>
+  </footer>
+</dialog>

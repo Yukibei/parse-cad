@@ -1,0 +1,95 @@
+.diagnose-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.diagnose-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 168px;
+  padding: 28px;
+  border: 1px solid var(--wb-border, #2c3b48);
+  border-radius: var(--wb-r, 14px);
+  background:
+    radial-gradient(680px 320px at 100% 0%, var(--wb-teal-dim, rgba(53, 214, 196, 0.14)), transparent 60%),
+    var(--wb-surface, #17212b);
+  box-shadow: var(--wb-shadow, 0 12px 32px rgba(0, 0, 0, 0.36));
+}
+
+.diagnose-hero h3 {
+  max-width: 780px;
+  margin: 0;
+  color: #f6fbfb;
+  font-size: clamp(26px, 3.6vw, 44px);
+  line-height: 1.08;
+}
+
+.diagnose-hero p {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: #a9bdc4;
+  line-height: 1.62;
+}
+
+.diagnose-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.diagnose-metrics > div,
+.diagnose-evidence,
+.diagnose-report {
+  border: 1px solid var(--wb-border, #2c3b48);
+  border-radius: var(--wb-r, 14px);
+  background: var(--wb-surface, #17212b);
+  box-shadow: var(--wb-shadow, 0 12px 32px rgba(0, 0, 0, 0.36));
+}
+
+.diagnose-metrics > div {
+  min-height: 96px;
+  padding: 18px;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.diagnose-metrics > div:hover {
+  transform: translateY(-3px);
+  border-color: var(--wb-border-strong, #3d5060);
+}
+
+.diagnose-metrics span,
+.diagnose-report-head span,
+.diagnose-evidence-list span {
+  display: block;
+  color: #9db4bd;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.diagnose-metrics strong {
+  display: block;
+  margin-top: 12px;
+  color: #f7ffff;
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1;
+}
+
+.diagnose-grid {
+  display: grid;
+  grid-template-columns: minmax(310px, 0.74fr) minmax(0, 1.26fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.diagnose-command {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.25fr) minmax(260px, 0.8fr) minmax(240px, 0.7fr);
+  gap: 18px;
+}
+
+.diagnose-grid {
+  gap: 18px;
+}

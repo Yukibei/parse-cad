@@ -1,0 +1,104 @@
+body.presentation-mode.show-workbench .app-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.presentation-mode.show-workbench .side,
+body.presentation-mode.show-workbench #launchpad,
+body.presentation-mode.show-workbench #dropzone,
+body.presentation-mode.show-workbench #stagedRow,
+body.presentation-mode.show-workbench .pipeline-log {
+  display: none !important;
+}
+
+body.presentation-mode.show-workbench .main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+body.presentation-mode.show-workbench .topbar {
+  position: sticky;
+  top: 16px;
+  z-index: 8;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(620px, 1.1fr);
+}
+
+.topbar-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.presentation-toggle {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(142, 230, 221, 0.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(142, 230, 221, 0.16), rgba(217, 142, 87, 0.08)),
+    rgba(9, 17, 22, 0.9);
+  color: #eaf8f7;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), border-color 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.presentation-toggle:hover {
+  border-color: rgba(142, 230, 221, 0.55);
+  transform: translateY(-1px);
+}
+
+.presentation-toggle:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.presentation-toggle[aria-pressed="true"] {
+  border-color: rgba(217, 142, 87, 0.56);
+  background:
+    linear-gradient(135deg, rgba(217, 142, 87, 0.18), rgba(142, 230, 221, 0.09)),
+    rgba(10, 18, 22, 0.94);
+  color: #fff3e8;
+}
+
+body.presentation-mode.show-workbench .verdict {
+  grid-template-columns: minmax(0, 1fr) 250px;
+}
+
+body.presentation-mode.show-workbench .audit-cockpit,
+body.presentation-mode.show-workbench .diagnose-shell,
+body.presentation-mode.show-workbench .delivery-panel {
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+body.presentation-mode.show-workbench .pipeline-board {
+  margin-bottom: 18px;
+}
+
+body.presentation-mode.show-workbench .pipeline-steps {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1180px) {
+  body.presentation-mode.show-workbench .topbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  body.presentation-mode.show-workbench .main {
+    padding: 16px;
+  }
+
+  .topbar-controls {
+    grid-template-columns: 1fr;
+  }
+
+  body.presentation-mode.show-workbench .verdict {
+    grid-template-columns: 1fr;
+  }
+}

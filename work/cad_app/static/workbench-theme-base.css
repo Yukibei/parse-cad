@@ -1,0 +1,148 @@
+/* 工作台深色主题：设计令牌、布局、侧栏、顶栏、Tab */
+
+body.show-workbench {
+  --wb-bg: #0a0f15;
+  --wb-bg-2: #0d141b;
+  --wb-surface: #17212b;
+  --wb-surface-2: #1e2b37;
+  --wb-surface-3: #26333f;
+  --wb-border: #2c3b48;
+  --wb-border-strong: #3d5060;
+  --wb-teal: #35d6c4;
+  --wb-teal-dim: rgba(53, 214, 196, 0.14);
+  --wb-teal-line: rgba(53, 214, 196, 0.4);
+  --wb-amber: #f0a862;
+  --wb-amber-dim: rgba(240, 168, 98, 0.14);
+  --wb-ok: #45d19a;
+  --wb-warn: #f0c058;
+  --wb-bad: #f0716a;
+  --wb-text: #edf4f6;
+  --wb-text-2: #aebfc8;
+  --wb-text-3: #7c8f9b;
+  --wb-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --wb-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.44);
+  --wb-r: 14px;
+  --wb-r-sm: 10px;
+  background:
+    radial-gradient(1100px 600px at 82% -8%, rgba(53, 214, 196, 0.07), transparent 60%),
+    radial-gradient(900px 520px at 4% 108%, rgba(240, 168, 98, 0.05), transparent 55%),
+    var(--wb-bg);
+  background-attachment: fixed;
+  color: var(--wb-text);
+}
+
+body.show-workbench .app-shell {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+body.show-workbench .main {
+  max-width: none;
+  padding: 30px 36px 48px;
+}
+
+body.show-workbench .side {
+  background: linear-gradient(180deg, #101922, var(--wb-bg-2));
+  border-right: 1px solid var(--wb-border);
+  padding: 24px 20px;
+}
+
+body.show-workbench .brand p,
+body.show-workbench .side .label,
+body.show-workbench .side .status-box p,
+body.show-workbench .side .log-tail {
+  color: var(--wb-text-2);
+}
+
+body.show-workbench .mark {
+  border-color: var(--wb-border-strong);
+  background: var(--wb-surface-2);
+  color: var(--wb-teal);
+}
+
+body.show-workbench .status-box {
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-r-sm);
+  background: var(--wb-surface);
+  box-shadow: none;
+}
+
+body.show-workbench .side .label {
+  color: var(--wb-teal);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+body.show-workbench .file-list span {
+  border-color: var(--wb-border);
+  background: var(--wb-bg-2);
+  color: var(--wb-text-2);
+}
+
+body.show-workbench .topbar {
+  align-items: center;
+  padding: 20px 24px;
+  margin-bottom: 26px;
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-r);
+  background: linear-gradient(180deg, var(--wb-surface), var(--wb-surface) 70%, #141d26);
+  box-shadow: var(--wb-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+body.show-workbench .topbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--wb-teal), var(--wb-amber));
+}
+
+body.show-workbench .topbar h2,
+body.show-workbench .verdict h3,
+body.show-workbench .panel h3,
+body.show-workbench .table-head h3 {
+  color: var(--wb-text);
+}
+
+body.show-workbench .topbar p,
+body.show-workbench .verdict p,
+body.show-workbench .brand p {
+  color: var(--wb-text-2);
+}
+
+body.show-workbench .eyebrow,
+body.show-workbench .label {
+  color: var(--wb-teal);
+  letter-spacing: 0.6px;
+}
+
+body.show-workbench .tabs {
+  grid-template-columns: repeat(6, minmax(64px, 1fr));
+  border-color: var(--wb-border);
+  background: var(--wb-bg-2);
+  box-shadow: none;
+  padding: 5px;
+  gap: 5px;
+}
+
+body.show-workbench .tab {
+  color: var(--wb-text-2);
+  border-radius: 8px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+body.show-workbench .tab:hover {
+  color: var(--wb-text);
+  background: var(--wb-surface-2);
+}
+
+body.show-workbench .tab.active {
+  background: var(--wb-teal);
+  color: #052b28;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(53, 214, 196, 0.32);
+}

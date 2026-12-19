@@ -1,0 +1,111 @@
+@import url("/static/compact-workbench.css?v=15");
+
+body:not(.show-workbench) {
+  background:
+    linear-gradient(90deg, rgba(22, 34, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(22, 34, 40, 0.04) 1px, transparent 1px),
+    #eef3f5;
+  background-size: 40px 40px, 40px 40px, auto;
+}
+
+.story-section,
+.case-section {
+  position: relative;
+  color: #172126;
+  background:
+    linear-gradient(180deg, rgba(238, 243, 245, 0.98), rgba(240, 245, 246, 0.98) 72%, rgba(238, 243, 245, 0.98)),
+    linear-gradient(90deg, rgba(20, 31, 36, 0.055) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(20, 31, 36, 0.045) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  background-position: center;
+}
+
+.story-section::before,
+.case-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(142, 230, 221, 0.055) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(142, 230, 221, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.section-heading,
+.case-copy,
+.flow-board,
+.diagnosis-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.section-heading h2,
+.case-copy h2 {
+  color: #172126;
+}
+
+.section-heading p:not(.eyebrow),
+.case-copy p {
+  color: #4d5f67;
+}
+
+.flow-board article,
+.diagnosis-panel {
+  border-color: rgba(20, 31, 36, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78)),
+    rgba(238, 243, 245, 0.88);
+  box-shadow:
+    0 20px 60px rgba(21, 31, 38, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.flow-board article {
+  display: grid;
+  align-content: space-between;
+}
+
+.flow-board span {
+  color: #8ee6dd;
+}
+
+.flow-board strong {
+  color: #172126;
+}
+
+.flow-board p,
+.diagnosis-head span {
+  color: #60727a;
+}
+
+.diagnosis-head strong {
+  color: #172126;
+}
+
+.diagnosis-body {
+  border-color: rgba(20, 31, 36, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  color: #33454d;
+}
+
+.landing-footer {
+  width: 100%;
+  margin: 0;
+  padding: 30px max(28px, calc((100vw - 1120px) / 2)) 38px;
+  border-top: 0;
+  background:
+    linear-gradient(180deg, rgba(238, 243, 245, 0.98), rgba(238, 243, 245, 0.98)),
+    linear-gradient(90deg, rgba(20, 31, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(20, 31, 36, 0.04) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  background-position: center;
+  color: #61737b;
+}
+
+@media (max-width: 640px) {
+  .landing-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

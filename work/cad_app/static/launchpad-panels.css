@@ -1,0 +1,227 @@
+.file-console {
+  min-height: 292px;
+  padding: 18px;
+}
+
+.console-head,
+.task-stack-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.console-head span,
+.task-stack-head span {
+  color: #8ee6dd;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.console-head strong,
+.task-stack-head strong {
+  color: #eef8f8;
+  font-size: 14px;
+}
+
+.file-matrix {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.file-node {
+  min-height: 78px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 11px;
+  border: 1px solid rgba(142, 230, 221, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.file-node:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.node-badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(142, 230, 221, 0.28);
+  border-radius: 6px;
+  background: rgba(142, 230, 221, 0.08);
+  color: #8ee6dd;
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.node-copy { min-width: 0; }
+
+.node-copy strong,
+.node-copy span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-copy strong {
+  color: #eef8f8;
+  font-size: 13px;
+}
+
+.node-copy span {
+  margin-top: 4px;
+  color: #9eb3bb;
+  font-size: 12px;
+}
+
+.node-state {
+  margin-top: 6px;
+  color: #778a92;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.file-node[data-state="selected"] {
+  border-color: rgba(142, 230, 221, 0.42);
+  background: rgba(142, 230, 221, 0.075);
+}
+
+.file-node[data-state="selected"] .node-state,
+.file-node[data-state="done"] .node-state {
+  color: #8ee6dd;
+}
+
+.file-node[data-state="done"] { border-color: rgba(79, 209, 165, 0.36); }
+.file-node[data-state="missing"] { border-color: rgba(217, 142, 87, 0.34); }
+.file-node[data-state="missing"] .node-state { color: #d9a06f; }
+
+.demo-kit {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(142, 230, 221, 0.14);
+  border-radius: 6px;
+  background: rgba(4, 12, 16, 0.34);
+}
+
+.demo-kit span {
+  display: block;
+  margin-bottom: 9px;
+  color: #8ee6dd;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.demo-kit ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-kit li {
+  min-width: 0;
+  color: #c5d7dc;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-kit li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #8ee6dd;
+  box-shadow: 0 0 8px rgba(142, 230, 221, 0.46);
+  vertical-align: 1px;
+}
+
+.task-stack {
+  min-height: 292px;
+  padding: 18px;
+}
+
+.task-stack dl {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+
+.task-stack dl > div {
+  padding: 10px 0;
+  border-top: 1px solid rgba(142, 230, 221, 0.12);
+}
+
+.task-stack dt {
+  color: #7f949d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.task-stack dd {
+  margin: 4px 0 0;
+  color: #f2fbfb;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.handoff-download {
+  position: relative;
+  z-index: 1;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border: 1px solid rgba(142, 230, 221, 0.36);
+  border-radius: 6px;
+  background: rgba(142, 230, 221, 0.12);
+  color: #dffafa;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.handoff-download[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.48;
+}
+
+@media (max-width: 1280px) {
+  .task-stack {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .task-stack dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .file-matrix,
+  .task-stack dl {
+    grid-template-columns: 1fr;
+  }
+}

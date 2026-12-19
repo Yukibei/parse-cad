@@ -1,0 +1,27 @@
+/* ---------- 计数徽标 ---------- */
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 118, 110, 0.26);
+  background: rgba(15, 118, 110, 0.08);
+  color: var(--accent-strong);
+  font-family: "Bahnschrift", "Cascadia Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  vertical-align: 3px;
+}
+
+/* ---------- 动效弱化 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-overlay-card,
+  .pipeline-steps li.active .step-marker,
+  #jobStatus[data-status="running"] .status-dot {
+    animation: none;
+  }
+}

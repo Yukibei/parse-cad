@@ -1,0 +1,298 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&display=swap");
+
+.workbench-bg-video {
+  display: none;
+  background: #050505 url("/static/assets/cad-audit-generated-bg.png") center / cover no-repeat;
+}
+
+@layer components {
+  .liquid-glass,
+  .liquid-glass-strong {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .liquid-glass::before,
+  .liquid-glass-strong::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.4px;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15) 20%, transparent 40% 60%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.45));
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .liquid-glass-strong {
+    backdrop-filter: blur(50px);
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .liquid-glass-strong::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2) 20%, transparent 40% 60%, rgba(255, 255, 255, 0.2) 80%, rgba(255, 255, 255, 0.5));
+  }
+}
+
+body.show-workbench {
+  --wb-bg: hsl(0 0% 4%);
+  --wb-bg-2: hsl(0 0% 6%);
+  --wb-surface: rgba(255, 255, 255, 0.055);
+  --wb-surface-2: rgba(255, 255, 255, 0.08);
+  --wb-surface-3: rgba(255, 255, 255, 0.13);
+  --wb-border: rgba(255, 255, 255, 0.14);
+  --wb-border-strong: rgba(255, 255, 255, 0.28);
+  --wb-teal: #49e2c7;
+  --wb-teal-dim: rgba(73, 226, 199, 0.15);
+  --wb-teal-line: rgba(73, 226, 199, 0.38);
+  --wb-text: rgba(255, 255, 255, 0.94);
+  --wb-text-2: rgba(255, 255, 255, 0.74);
+  --wb-text-3: rgba(255, 255, 255, 0.52);
+  --wb-r: 24px;
+  --wb-r-sm: 16px;
+  background: #050505 url("/static/assets/cad-audit-generated-bg.png") center / cover fixed no-repeat;
+  color: var(--wb-text);
+  font-family: "Poppins", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+body.show-workbench .workbench-bg-video {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.show-workbench::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 70% 18%, rgba(255, 255, 255, 0.08), transparent 60%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.64), rgba(0, 0, 0, 0.44) 48%, rgba(0, 0, 0, 0.68));
+}
+
+body.show-workbench .app-shell {
+  position: relative;
+  z-index: 10;
+  grid-template-columns: minmax(260px, 18%) minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+}
+
+body.show-workbench .side,
+body.show-workbench .topbar,
+body.show-workbench .dropzone,
+body.show-workbench .staged-row,
+body.show-workbench .pipeline-board,
+body.show-workbench .verdict,
+body.show-workbench .metric,
+body.show-workbench .panel,
+body.show-workbench .table-head,
+body.show-workbench .table-surface,
+body.show-workbench .status-box,
+body.show-workbench .tabs,
+body.show-workbench .package-contents,
+body.show-workbench .delivery-primary,
+body.show-workbench .delivery-meta-grid > div,
+body.show-workbench .package-items > div,
+body.show-workbench .diagnose-hero,
+body.show-workbench .diagnose-metrics > div,
+body.show-workbench .diagnose-command > *,
+body.show-workbench .diagnose-evidence,
+body.show-workbench .diagnose-report {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--wb-r);
+  background: rgba(255, 255, 255, 0.055);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(26px);
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.13);
+}
+
+body.show-workbench .topbar,
+body.show-workbench .side,
+body.show-workbench .panel,
+body.show-workbench .verdict,
+body.show-workbench .dropzone,
+body.show-workbench .table-head,
+body.show-workbench .pipeline-board {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.048)),
+    rgba(6, 10, 12, 0.38);
+  backdrop-filter: blur(34px);
+}
+
+body.show-workbench .side::after,
+body.show-workbench .topbar::after,
+body.show-workbench .dropzone::after,
+body.show-workbench .verdict::after,
+body.show-workbench .metric::after,
+body.show-workbench .panel::after,
+body.show-workbench .table-head::after,
+body.show-workbench .status-box::after,
+body.show-workbench .tabs::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.4px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.18) 20%, transparent 40% 60%, rgba(255, 255, 255, 0.18) 80%, rgba(255, 255, 255, 0.48));
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+body.show-workbench .side {
+  position: sticky;
+  top: 24px;
+  height: calc(100vh - 48px);
+  padding: 24px;
+}
+
+body.show-workbench .main {
+  padding: 0;
+}
+
+body.show-workbench .topbar {
+  padding: 26px 28px;
+  margin-bottom: 24px;
+}
+
+body.show-workbench .tabs {
+  min-height: 62px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06)),
+    rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(44px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 14px 34px rgba(0, 0, 0, 0.18);
+}
+
+body.show-workbench .tab {
+  min-width: 86px;
+  height: 46px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.show-workbench .topbar h2 {
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+body.show-workbench .tab,
+body.show-workbench .primary,
+body.show-workbench .secondary,
+body.show-workbench .file-picker,
+body.show-workbench .ghost,
+body.show-workbench .icon-download {
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+body.show-workbench .tab:hover,
+body.show-workbench .primary:hover,
+body.show-workbench .secondary:hover,
+body.show-workbench .file-picker:hover,
+body.show-workbench .ghost:hover,
+body.show-workbench .icon-download:hover {
+  transform: scale(1.05);
+}
+
+body.show-workbench .tab.active {
+  background:
+    linear-gradient(180deg, #6af6df, #31d9bf);
+  color: hsl(0 0% 5%);
+  font-weight: 800;
+  box-shadow:
+    0 16px 36px rgba(49, 217, 191, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46);
+}
+
+body.show-workbench .tab:hover:not(.active) {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+body.show-workbench .primary,
+body.show-workbench .file-picker,
+body.show-workbench .dropzone-cta {
+  background:
+    linear-gradient(180deg, #66f2dd, #28ceb5);
+  color: hsl(0 0% 5%);
+  box-shadow:
+    0 14px 30px rgba(40, 206, 181, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+body.show-workbench .secondary,
+body.show-workbench .ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+body.show-workbench .metric,
+body.show-workbench .status-box,
+body.show-workbench .delivery-meta-grid > div,
+body.show-workbench .package-items > div {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.04)),
+    rgba(0, 0, 0, 0.28);
+}
+
+body.show-workbench .verdict-score {
+  min-height: 170px;
+  background:
+    linear-gradient(180deg, rgba(49, 217, 191, 0.28), rgba(6, 20, 18, 0.78));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 46px rgba(0, 0, 0, 0.22);
+}
+
+body.show-workbench .dropzone {
+  background: linear-gradient(180deg, rgba(6, 18, 18, 0.64), rgba(4, 10, 12, 0.5));
+}
+
+body.show-workbench .dropzone-copy strong {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+body.show-workbench .dropzone-copy span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+body.show-workbench .verdict {
+  min-height: 240px;
+}
+
+@media (max-width: 940px) {
+  body.show-workbench .app-shell {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  body.show-workbench .side {
+    position: static;
+    height: auto;
+  }
+}

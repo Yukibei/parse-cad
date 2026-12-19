@@ -1,0 +1,41 @@
+/* 工作台深色主题：响应式适配 */
+
+@media (max-width: 940px) {
+  body.show-workbench .app-shell,
+  body.show-workbench .topbar,
+  body.show-workbench .verdict {
+    grid-template-columns: 1fr;
+  }
+
+  body.show-workbench .side {
+    position: static;
+    height: auto;
+  }
+
+  body.show-workbench .tabs {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body.show-workbench .main,
+  body.show-workbench .side {
+    padding: 16px;
+  }
+
+  body.show-workbench .tabs,
+  body.show-workbench .metric-grid,
+  body.show-workbench #reconcile .metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.show-workbench .dropzone {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  body.show-workbench .dropzone-cta {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}

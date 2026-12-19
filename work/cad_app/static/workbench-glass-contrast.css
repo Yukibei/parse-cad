@@ -1,0 +1,250 @@
+body.show-workbench .delivery-panel .panel-title span,
+body.show-workbench .delivery-primary > span,
+body.show-workbench .package-head span,
+body.show-workbench .package-items span,
+body.show-workbench .delivery-meta-grid span {
+  color: rgba(234, 255, 249, 0.86);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+
+body.show-workbench .delivery-panel .panel-title strong,
+body.show-workbench .delivery-primary > strong,
+body.show-workbench .package-items strong,
+body.show-workbench .delivery-list strong {
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+
+body.show-workbench .delivery-primary p,
+body.show-workbench .package-items p,
+body.show-workbench .delivery-list p,
+body.show-workbench #deliveryFileMeta {
+  color: rgba(238, 252, 249, 0.86);
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.44);
+}
+
+body.show-workbench .package-head strong,
+body.show-workbench .delivery-meta-grid strong {
+  color: #6ef6e7;
+  text-shadow: 0 0 18px rgba(95, 241, 221, 0.2), 0 1px 2px rgba(0, 0, 0, 0.42);
+  white-space: nowrap;
+}
+
+body.show-workbench .package-items > div,
+body.show-workbench .delivery-meta-grid > div {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.125), rgba(255, 255, 255, 0.04)),
+    rgba(0, 0, 0, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 16px 34px rgba(0, 0, 0, 0.18);
+}
+
+body.show-workbench .package-contents {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.026)),
+    rgba(0, 0, 0, 0.14);
+}
+
+body.show-workbench .delivery-primary {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.026)),
+    rgba(0, 0, 0, 0.16);
+}
+
+body.show-workbench[data-active-tab="delivery"] .delivery-panel { background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018)), rgba(0, 0, 0, 0.12); backdrop-filter: blur(18px); } body.show-workbench[data-active-tab="delivery"]::before { background: radial-gradient(900px 520px at 70% 18%, rgba(255, 255, 255, 0.07), transparent 60%), linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.2) 48%, rgba(0, 0, 0, 0.42)); }
+
+body.show-workbench #overview .verdict { align-items: center; }
+body.show-workbench #reconcile .empty { background: transparent; color: #cad8dd; }
+body.show-workbench .verdict {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 360px);
+}
+
+body.show-workbench:not(.presentation-mode) .job-progress { height: 8px; }
+
+body.show-workbench .topbar::before,
+body.show-workbench .metric::before,
+body.show-workbench .delivery-panel::before,
+body.show-workbench .package-items > div::after {
+  content: none;
+  display: none;
+}
+
+body.show-workbench .audit-terminal {
+  width: min(360px, 34vw);
+  min-height: 170px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.show-workbench .terminal-shell {
+  --terminal-green: #26ff55;
+  --terminal-dim: rgba(38, 255, 85, 0.62);
+  position: relative;
+  height: 100%;
+  min-height: 170px;
+  padding: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    #151919;
+  background-size: 3px 3px, auto;
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.78),
+    0 18px 38px rgba(0, 0, 0, 0.24);
+}
+
+body.show-workbench .terminal-screw {
+  position: absolute; width: 10px; height: 10px; border: 1px solid #050706; border-radius: 999px;
+  background: #343a36; box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+body.show-workbench .terminal-screw::after {
+  content: ""; position: absolute; top: 4px; left: 1px; width: 7px; height: 1px;
+  background: #050706; transform: rotate(42deg);
+}
+
+body.show-workbench .terminal-screw-tl { top: 6px; left: 6px; }
+body.show-workbench .terminal-screw-tr { top: 6px; right: 6px; }
+body.show-workbench .terminal-screw-bl { bottom: 6px; left: 6px; }
+body.show-workbench .terminal-screw-br { bottom: 6px; right: 6px; }
+
+body.show-workbench .terminal-screen {
+  position: relative;
+  height: 100%;
+  min-height: 144px;
+  padding: 14px;
+  overflow: hidden;
+  border: 5px solid #050806;
+  border-radius: 12px;
+  background: #020a04;
+  color: var(--terminal-green);
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  text-shadow: 0 0 8px var(--terminal-dim);
+  box-shadow: inset 0 0 34px rgba(0, 0, 0, 0.95);
+}
+
+body.show-workbench .terminal-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.28) 50%);
+  background-size: 100% 4px;
+  opacity: 0.9;
+}
+
+body.show-workbench .terminal-screen::after {
+  content: ""; position: absolute; inset: -40% 0 auto; height: 34%; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(38, 255, 85, 0.16), transparent);
+  animation: terminal-scan 4.6s linear infinite;
+}
+
+body.show-workbench .terminal-head,
+body.show-workbench .terminal-foot {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+}
+
+body.show-workbench .terminal-head i,
+body.show-workbench .terminal-foot i {
+  height: 2px; flex: 1; background: var(--terminal-green); box-shadow: 0 0 8px var(--terminal-dim);
+}
+
+body.show-workbench .terminal-body {
+  position: relative;
+  z-index: 1;
+  min-height: 86px;
+  display: grid;
+  grid-template-columns: 44px minmax(132px, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+}
+
+body.show-workbench .terminal-menu {
+  display: grid;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+body.show-workbench .terminal-menu .active {
+  width: max-content;
+  padding: 2px 5px;
+  border: 1px solid var(--terminal-green);
+  box-shadow: inset 0 0 8px rgba(38, 255, 85, 0.25);
+}
+
+body.show-workbench .terminal-value { display: grid; justify-items: center; gap: 4px; }
+
+body.show-workbench .terminal-value strong {
+  margin: 0;
+  color: #021006;
+  min-width: 112px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--terminal-green);
+  font-size: clamp(28px, 3.8vw, 42px);
+  line-height: 1;
+  text-align: center;
+  text-shadow: none;
+  box-shadow: 0 0 22px rgba(38, 255, 85, 0.36);
+  animation: terminal-pulse 2.8s ease-in-out infinite alternate;
+}
+
+body.show-workbench .terminal-value span {
+  color: var(--terminal-green); font-size: 11px; font-weight: 900; letter-spacing: 0.16em;
+}
+
+body.show-workbench .terminal-radar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: conic-gradient(var(--terminal-green) 0 60deg, transparent 60deg 120deg, var(--terminal-green) 120deg 180deg, transparent 180deg 240deg, var(--terminal-green) 240deg 300deg, transparent 300deg);
+  box-shadow: 0 0 12px var(--terminal-dim);
+  animation: terminal-radar-spin 5s linear infinite;
+}
+
+body.show-workbench .terminal-radar span { position: absolute; inset: 8px; border-radius: 50%; background: #020a04; }
+
+@keyframes terminal-scan { to { transform: translateY(410%); } }
+@keyframes terminal-radar-spin { to { transform: rotate(360deg); } }
+@keyframes terminal-pulse {
+  from { box-shadow: 0 0 16px rgba(38, 255, 85, 0.28); }
+  to { box-shadow: 0 0 30px rgba(38, 255, 85, 0.54); }
+}
+
+body.show-workbench .package-items span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(111, 255, 234, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #9dfff3;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+body.show-workbench .package-items strong { font-size: 17px; line-height: 1.3; }
+
+body.show-workbench .package-head strong {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+body.show-workbench .icon-download span { color: #14221f; text-shadow: none; }
+
+body.show-workbench .empty-hint { color: rgba(255, 255, 255, 0.68); }

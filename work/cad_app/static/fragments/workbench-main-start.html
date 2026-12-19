@@ -1,0 +1,128 @@
+<main id="mainContent" class="main">
+  <header class="topbar">
+    <div class="work-context">
+      <h2 id="workModeTitle">CAD 图纸解析</h2>
+      <div class="mode-switch" role="group" aria-label="总览模式">
+        <button type="button" data-mode-option="drawing" aria-pressed="true">图纸解析</button>
+        <button type="button" data-mode-option="acceptance" aria-pressed="false">验收对账</button>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <nav class="tabs" aria-label="视图切换">
+        <button class="tab active" data-tab="overview" type="button">总览</button>
+        <button class="tab" data-tab="reconcile" type="button">对账</button>
+        <button class="tab" data-tab="wiring" type="button">配线</button>
+        <button class="tab" data-tab="components" type="button">器件</button>
+        <button class="tab" data-tab="diagnose" type="button">AI 诊断</button>
+        <button class="tab" data-tab="delivery" type="button">交付</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击选择或拖拽文件导入">
+    <div class="dropzone-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 4v10m0-10L7.5 8.5M12 4l4.5 4.5M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="dropzone-copy">
+      <strong>把 DWG / DXF 图纸拖到页面任意位置</strong>
+      <span>或点击选择文件；同时附带验收表 XLSX 可自动逐条对账</span>
+    </div>
+    <span class="dropzone-cta">选择文件</span>
+  </section>
+  <div id="stagedRow" class="staged-row" hidden>
+    <div id="stagedChips" class="staged-chips"></div>
+    <button id="importBtnMain" class="primary" type="button">导入并解析</button>
+  </div>
+  <div id="resultProvenance" class="result-provenance">尚未解析任务，上传图纸开始。</div>
+
+  <section id="pipelineBoard" class="pipeline-board" hidden>
+    <div class="pipeline-head">
+      <div>
+        <span class="label">解析流水线</span>
+        <strong id="pipelineTitle">正在解析…</strong>
+      </div>
+      <div class="pipeline-meta">
+        <span id="pipelineStageText">-</span>
+        <span id="pipelineElapsed" class="pipeline-clock">00:00</span>
+      </div>
+    </div>
+    <div id="pipelineProgress" class="pipeline-progress" role="progressbar" aria-label="解析进度 0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-container" aria-hidden="true">
+        <div id="pipelineProgressGrid" class="progress-grid"></div>
+      </div>
+      <span id="pipelineProgressText">等待解析</span>
+    </div>
+    <ol id="pipelineSteps" class="pipeline-steps"></ol>
+    <pre id="pipelineLog" class="pipeline-log" aria-label="实时解析日志"></pre>
+  </section>
+
+  <section id="overview" class="view active">
+    <div class="verdict">
+      <div>
+        <p class="eyebrow">解析结论</p>
+        <h3 id="verdictTitle">尚未解析任务。</h3>
+        <p id="verdictSub">上传图纸并完成解析后，这里会给出图纸侧结构化结果与待确认项。</p>
+      </div>
+      <div class="verdict-score audit-terminal" aria-label="匹配率终端">
+        <div class="terminal-shell">
+          <span class="terminal-screw terminal-screw-tl" aria-hidden="true"></span>
+          <span class="terminal-screw terminal-screw-tr" aria-hidden="true"></span>
+          <span class="terminal-screw terminal-screw-bl" aria-hidden="true"></span>
+          <span class="terminal-screw terminal-screw-br" aria-hidden="true"></span>
+          <div class="terminal-screen">
+            <div class="terminal-glass" aria-hidden="true"></div>
+            <div class="terminal-head">
+              <span id="terminalModeCode">CAD_PARSE</span>
+              <i></i>
+              <span>CAD/XLS</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-menu" aria-hidden="true">
+                <span>CAD</span>
+                <span id="terminalSourceCode">DWG</span>
+                <span id="terminalActiveCode" class="active">COUNT</span>
+              </div>
+              <div class="terminal-value">
+                <strong id="heroMatchRate">-</strong>
+                <span id="heroMetricLabel">配线记录</span>
+              </div>
+              <div class="terminal-radar" aria-hidden="true">
+                <span></span>
+              </div>
+            </div>
+            <div class="terminal-foot">
+              <span>STAT</span>
+              <i></i>
+              <span id="terminalFootCode">EVIDENCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric"><span>源图纸</span><strong id="sourceCount">-</strong></div>
+      <div class="metric"><span>配线记录</span><strong id="wiringCount">-</strong></div>
+      <div class="metric"><span id="qualityMetricLabel">两侧互证</span><strong id="exactMatchCount">-</strong></div>
+      <div class="metric"><span id="secondaryMetricLabel">器件对象</span><strong id="exactRate">-</strong></div>
+      <div class="metric"><span id="reviewMetricLabel">标题字段</span><strong id="overviewDiffCount">-</strong></div>
+      <div class="metric"><span id="issueMetricLabel">待确认项</span><strong id="issueCount">-</strong></div>
+    </div>
+
+    <div class="evidence-grid">
+      <section class="panel">
+        <div class="panel-title">
+          <span>运行日志</span>
+          <strong id="overviewLogStatus">待运行</strong>
+        </div>
+        <pre id="overviewLog" class="overview-log" aria-label="运行日志">暂无运行日志。</pre>
+      </section>
+      <section class="panel">
+        <div class="panel-title">
+          <span>待确认项 · 点击线号看图</span>
+          <strong id="issuePanelCount">-</strong>
+        </div>
+        <div id="issueTable" class="data-table compact"></div>
+      </section>
+    </div>
+  </section>

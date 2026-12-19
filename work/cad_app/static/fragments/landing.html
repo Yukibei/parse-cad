@@ -1,0 +1,138 @@
+<header class="site-nav landing-only" aria-label="导航">
+  <a class="site-logo" href="#intro"><span class="logo-dot" aria-hidden="true"></span>CAD 配线审查平台</a>
+  <nav>
+    <a href="#flow">工作流程</a>
+    <a href="#case56">核心能力</a>
+    <button class="nav-action open-workbench" type="button">进入工作台</button>
+  </nav>
+</header>
+
+<section id="intro" class="landing-hero landing-only">
+  <div class="curve-field left" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="curve-field right" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-copy">
+    <div class="hero-ticker" aria-label="能力标签">
+      <div>
+        <span>图纸解析</span><span>配线提取</span><span>验收对账</span><span>差异定位</span><span>AI 复核</span><span>Excel 交付</span>
+      </div>
+    </div>
+    <h1>CAD 图纸配线解析与审查平台</h1>
+    <p id="heroLede">导入 DWG/DXF 图纸与验收配线表，自动提取配线记录、逐条对账并定位差异，生成可核验、可留档的 Excel 交付文件。</p>
+    <div class="hero-actions">
+      <button class="hero-primary open-workbench" type="button">进入工作台</button>
+    </div>
+  </div>
+  <div class="hero-proof" data-label="平台能力" aria-label="平台能力">
+    <div><span>图纸格式</span><strong>DWG / DXF</strong></div>
+    <div><span>解析对象</span><strong>端子 · 插针 · 线号</strong></div>
+    <div><span>验收对账</span><strong>逐条比对</strong></div>
+    <div><span>交付形式</span><strong>Excel 工作簿</strong></div>
+  </div>
+  <div class="hero-blur" aria-hidden="true"></div>
+</section>
+
+<section id="flow" class="story-section landing-only">
+  <div class="section-heading">
+    <p class="eyebrow">工作流程</p>
+    <h2>四步，从图纸到可核验的交付。</h2>
+  </div>
+  <div class="flow-board">
+    <article>
+      <span>01</span>
+      <strong>导入图纸</strong>
+      <p>上传 DWG/DXF 图纸与验收表，自动整理成统一的核验任务。</p>
+    </article>
+    <article>
+      <span>02</span>
+      <strong>配线整理</strong>
+      <p>提取端子、插针、线号和器件信息，形成标准配线记录。</p>
+    </article>
+    <article>
+      <span>03</span>
+      <strong>验收对账</strong>
+      <p>与人工验收表逐条比对，定位缺失、多余和字段不一致。</p>
+    </article>
+    <article>
+      <span>04</span>
+      <strong>复核交付</strong>
+      <p>导出 Excel 交付文件，差异点附 AI 复核建议。</p>
+    </article>
+  </div>
+</section>
+
+<section id="case56" class="case-section landing-only">
+  <div class="cad-schematic" aria-hidden="true">
+    <svg viewBox="0 0 1120 430" role="img">
+      <g class="sheet-frame">
+        <path d="M34 28H1086V402H34Z" />
+        <path d="M838 330H1086V402H838Z" />
+        <path d="M838 354H1086" />
+        <path d="M912 330V402M996 330V402" />
+      </g>
+      <g class="terminal-bank">
+        <path d="M86 100H330V242H86Z" />
+        <path d="M86 132H330M86 164H330M86 196H330M86 228H330" />
+        <path d="M130 100V242M174 100V242M218 100V242M262 100V242" />
+        <text x="96" y="88">TB2 TERMINAL STRIP</text>
+        <text x="98" y="122">01</text>
+        <text x="142" y="122">02</text>
+        <text x="186" y="122">03</text>
+        <text x="230" y="122">04</text>
+      </g>
+      <g class="connector-block">
+        <path d="M748 92H1002V252H748Z" />
+        <path d="M782 124H968V220H782Z" />
+        <path d="M810 124V220M838 124V220M866 124V220M894 124V220M922 124V220M950 124V220" />
+        <text x="760" y="78">XSP103 CONNECTOR</text>
+        <text x="790" y="240">PIN 13 / A2</text>
+      </g>
+      <g class="wire-layer">
+        <path class="wire wire-a" d="M330 116C430 116 452 72 540 72H706C736 72 744 104 782 104" />
+        <path class="wire wire-b" d="M330 164H438C496 164 504 204 560 204H782" />
+        <path class="wire wire-c" d="M330 212C442 212 476 292 592 292H832" />
+        <path class="wire wire-d" d="M218 242V306H514C574 306 606 342 674 342H838" />
+      </g>
+      <g class="audit-callouts">
+        <path d="M456 104H660V160H456Z" />
+        <path d="M520 160V204" />
+        <path d="M636 236H832V292H636Z" />
+        <text x="474" y="128">WIRE 175B0</text>
+        <text x="474" y="148">DRAWING PIN: 13</text>
+        <text x="654" y="260">CHECK TABLE: A2</text>
+        <text x="654" y="280">STATUS: DIFF</text>
+      </g>
+      <g class="nodes">
+        <circle cx="330" cy="116" r="5" />
+        <circle cx="782" cy="104" r="5" />
+        <circle cx="330" cy="164" r="5" />
+        <circle cx="782" cy="204" r="5" />
+        <circle cx="832" cy="292" r="5" />
+      </g>
+    </svg>
+  </div>
+  <div class="case-copy">
+    <p class="eyebrow">核心能力</p>
+    <h2>图纸歧义会自己浮出水面。</h2>
+    <p>系统不只抄录配线，还会把图面与验收表不一致的高风险点挑出来，逐条给出证据与处置建议：字段差异、缺失记录、多余记录分类呈现，全部可追溯到原始图纸。</p>
+  </div>
+  <div class="diagnosis-panel">
+    <div class="diagnosis-head">
+      <div>
+        <span>差异审查</span>
+        <strong>确定性对账 + AI 复核</strong>
+      </div>
+    </div>
+    <div class="diagnosis-body">对账结果由确定性算法逐条比对生成；AI 仅在此基础上补充复核建议，不改写数据。每一条差异都标注验收序号、线号与两侧取值，便于现场翻验。</div>
+  </div>
+</section>
+
+<footer class="landing-footer landing-only">
+  <span>本地解析 · 数据不出机</span>
+  <span>CAD 图纸配线解析与审查平台</span>
+</footer>

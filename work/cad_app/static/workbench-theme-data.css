@@ -1,0 +1,44 @@
+/* 工作台深色主题：表格、输入与空状态 */
+
+body.show-workbench input[type="search"] {
+  border-color: var(--wb-border-strong);
+  background: var(--wb-bg-2);
+  color: var(--wb-text);
+}
+
+body.show-workbench input[type="search"]:focus-visible {
+  border-color: var(--wb-teal);
+}
+
+body.show-workbench th {
+  background: var(--wb-surface-3);
+  color: var(--wb-text);
+  letter-spacing: 0.3px;
+}
+
+body.show-workbench td {
+  border-bottom-color: var(--wb-border);
+  color: var(--wb-text-2);
+}
+
+body.show-workbench tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+body.show-workbench tr:hover td {
+  background: var(--wb-teal-dim);
+  color: var(--wb-text);
+}
+
+body.show-workbench .empty,
+body.show-workbench .empty-hint {
+  border-color: var(--wb-border);
+  background: var(--wb-bg-2);
+  color: var(--wb-text-2);
+}
+
+body.show-workbench .tag {
+  border-color: var(--wb-border-strong);
+  background: var(--wb-surface-2);
+  color: var(--wb-text);
+}

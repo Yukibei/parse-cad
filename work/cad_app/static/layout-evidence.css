@@ -1,0 +1,74 @@
+.evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.35fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.evidence-grid > .panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+.evidence-grid .data-table,
+.evidence-grid .table-surface {
+  min-height: 0;
+  flex: 1;
+}
+
+.evidence-grid .table-surface {
+  display: flex;
+  flex-direction: column;
+}
+
+.evidence-grid .table-scroll {
+  flex: 1;
+  max-height: 430px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-title span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.panel-title strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.evidence-list {
+  display: grid;
+  gap: 10px;
+}
+
+.evidence-list > div {
+  display: grid;
+  gap: 4px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.evidence-list span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.evidence-list strong {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}

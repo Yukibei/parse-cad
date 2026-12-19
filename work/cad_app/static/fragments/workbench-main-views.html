@@ -1,0 +1,188 @@
+  <section id="reconcile" class="view">
+    <div class="metric-grid">
+      <div class="metric"><span>验收表记录</span><strong id="refCount">-</strong></div>
+      <div class="metric"><span>记录匹配</span><strong id="matchedCount">-</strong></div>
+      <div class="metric"><span>精确匹配</span><strong id="preciseCount">-</strong></div>
+      <div class="metric"><span>缺失</span><strong id="missingCount">-</strong></div>
+      <div class="metric"><span>字段差异</span><strong id="diffCount">-</strong></div>
+    </div>
+    <section class="panel">
+      <h3>字段差异</h3>
+      <div id="diffTable" class="data-table"></div>
+    </section>
+    <section class="panel">
+      <h3>缺失</h3>
+      <div id="missingTable" class="data-table"></div>
+    </section>
+    <section class="panel">
+      <h3>多余</h3>
+      <div id="extraTable" class="data-table"></div>
+    </section>
+
+  </section>
+
+  <section id="wiring" class="view">
+    <div class="table-head">
+      <div>
+        <p class="eyebrow">配线记录</p>
+        <h3>配线表 <span id="wiringTotal" class="count-pill">0</span></h3>
+      </div>
+      <input id="wiringSearch" type="search" placeholder="筛选线号、端子或器件" />
+    </div>
+    <div id="wiringTable" class="data-table"></div>
+  </section>
+
+  <section id="components" class="view">
+    <div class="table-head">
+      <div>
+        <p class="eyebrow">器件清单</p>
+        <h3>器件对象表 <span id="componentTotal" class="count-pill">0</span></h3>
+      </div>
+      <input id="componentSearch" type="search" placeholder="筛选器件或类型" />
+    </div>
+    <div id="componentTable" class="component-table"></div>
+  </section>
+
+  <section id="diagnose" class="view">
+    <div class="diagnose-shell">
+      <section class="diagnose-hero">
+        <div>
+          <p class="eyebrow">AI 复核</p>
+          <h3 id="diagnoseHeroTitle">图纸解析结果进入 AI 实时诊断。</h3>
+          <p id="diagnoseHeroCopy">基于当前任务的图纸侧结果生成审查报告，优先解释待确认项和证据不足记录。</p>
+        </div>
+        <button id="diagnoseBtn" class="primary diagnose-trigger" type="button">开始 AI 诊断</button>
+      </section>
+
+      <div class="diagnose-metrics">
+        <div><span id="diagnoseMetric1Label">配线记录</span><strong id="diagnoseMatchRate">-</strong></div>
+        <div><span id="diagnoseMetric2Label">两侧互证</span><strong id="diagnoseExactRate">-</strong></div>
+        <div><span id="diagnoseMetric3Label">器件对象</span><strong id="diagnoseWiringCount">-</strong></div>
+        <div><span id="diagnoseMetric4Label">待确认项</span><strong id="diagnoseExtraCount">-</strong></div>
+      </div>
+
+      <section class="diagnose-command" aria-label="审查证据聚焦">
+        <article class="ambiguity-spotlight">
+          <div class="spotlight-kicker">重点差异</div>
+          <h4 id="ambiguityTitle">暂无字段差异</h4>
+          <p id="ambiguitySummary">完成对账后，图纸侧与验收表侧不一致的记录会在这里聚焦展示。</p>
+          <div class="pin-compare" aria-label="取值对比">
+            <div>
+              <span>图纸侧</span>
+              <strong id="drawingPinValue">-</strong>
+            </div>
+            <i></i>
+            <div>
+              <span>验收表</span>
+              <strong id="acceptancePinValue">-</strong>
+            </div>
+          </div>
+          <div id="ambiguityRoute" class="ambiguity-route">等待对账结果。</div>
+        </article>
+
+        <aside class="risk-stack">
+          <div class="risk-head">
+            <span>待确认项</span>
+            <strong id="riskStackCount">-</strong>
+          </div>
+          <div id="groundRiskList" class="ground-risk-list"></div>
+        </aside>
+
+        <aside class="delivery-stack">
+          <div class="risk-head">
+            <span>交付闭环</span>
+            <strong id="deliveryStatus">等待生成</strong>
+          </div>
+          <div class="delivery-chain">
+            <span>核验结果</span>
+            <i></i>
+            <span>问题清单</span>
+            <i></i>
+            <span>Excel</span>
+          </div>
+          <p id="deliverySummary">完成解析后可下载 Excel，按问题清单逐条翻验。</p>
+        </aside>
+      </section>
+
+      <div class="diagnose-grid">
+        <section class="diagnose-evidence">
+          <div class="panel-title">
+            <span>确定性核验结果</span>
+            <strong>证据链</strong>
+          </div>
+          <div id="diagnoseEvidence" class="diagnose-evidence-list"></div>
+          <div class="diagnose-flow" aria-label="复核流程">
+            <span>图纸核验</span>
+            <i></i>
+            <span>差异定位</span>
+            <i></i>
+            <span>AI 复核</span>
+          </div>
+        </section>
+
+        <section class="diagnose-report">
+          <div class="diagnose-report-head">
+            <div>
+              <span>AI 诊断报告</span>
+              <strong id="diagnoseStatus">等待 AI 诊断</strong>
+            </div>
+            <div>
+              <span id="diagnoseModel">-</span>
+              <span id="diagnoseElapsed">-</span>
+            </div>
+          </div>
+          <div id="diagnoseResult" class="diagnose-markdown">等待 AI 诊断结果。</div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="delivery" class="view">
+    <section class="panel delivery-panel">
+      <div class="panel-title">
+        <span id="deliveryPanelKicker">解析交付包</span>
+        <strong id="deliveryPanelTitle">可翻验、可留档</strong>
+      </div>
+      <div class="delivery-board">
+        <div class="delivery-primary">
+          <span>交付文件</span>
+          <strong id="deliveryFileName">-</strong>
+          <p id="deliveryFileMeta">完成解析后会生成 Excel 交付文件。</p>
+          <div class="delivery-meta-grid" aria-label="工作簿状态">
+            <div><span>文件大小</span><strong id="deliveryFileSize">-</strong></div>
+            <div><span>更新时间</span><strong id="deliveryUpdatedAt">-</strong></div>
+            <div><span>Sheet 数量</span><strong id="deliverySheetCount">-</strong></div>
+          </div>
+          <div class="delivery-actions" aria-label="交付下载">
+            <a id="deliveryDownload" class="handoff-download icon-download excel-download" href="#" aria-disabled="true" title="下载 Excel">
+              <img src="/static/assets/excel-icon.png" alt="" aria-hidden="true" />
+              <span>下载 Excel</span>
+            </a>
+            <a id="deliveryPackageDownload" class="handoff-download icon-download package-download" href="#" aria-disabled="true" title="下载交付包">
+              <img src="/static/assets/folder-icon.png" alt="" aria-hidden="true" />
+              <span>下载交付包</span>
+            </a>
+          </div>
+          <div class="delivery-quick-list compact" aria-label="交付包摘要">
+            <div><span id="deliveryPrimaryLabel">图纸解析</span><strong id="deliveryMatchedSummary">-</strong></div>
+            <div><span id="deliveryIssueLabel">待确认项</span><strong id="deliveryIssueSummary">-</strong></div>
+          </div>
+        </div>
+        <div class="delivery-side">
+          <section class="package-contents" aria-label="交付包内容">
+            <div class="package-head">
+              <span id="deliveryCommandLabel">解析指挥台</span>
+              <strong id="deliveryReadyLabel">等待结果</strong>
+            </div>
+            <div class="package-items delivery-focus-grid">
+              <div><span id="deliveryFocusLabel1">配线记录</span><strong id="deliveryMatchRate">-</strong><p id="deliveryMatchNote">等待图纸解析结果。</p></div>
+              <div><span id="deliveryFocusLabel2">两侧互证</span><strong id="deliveryExactRate">-</strong><p id="deliveryExactNote">用于判断图纸内部互证情况。</p></div>
+              <div><span id="deliveryFocusLabel3">验收对账</span><strong id="deliveryComparisonState">-</strong><p id="deliveryComparisonNote">接入验收表后生成逐行对比。</p></div>
+              <div><span id="deliveryFocusLabel4">问题清单</span><strong id="deliveryRiskState">-</strong><p id="deliveryRiskNote">待确认项和 AI 建议。</p></div>
+            </div>
+          </section>
+          <div id="deliverySheetList" class="delivery-list"></div>
+        </div>
+      </div>
+    </section>
+  </section>
